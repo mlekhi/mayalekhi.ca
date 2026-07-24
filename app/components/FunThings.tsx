@@ -48,7 +48,7 @@ const funThings: FunThing[] = [
   {
     parts: [
       { text: "i most recently worked on building a " },
-      { text: "mind-controlled robot", style: "underline", href: "https://x.com/maya_l39/status/1935737360236658710/" },
+      { text: "mind-controlled robot", style: "underline", href: "https://x.com/mayalekhi/status/1935737360236658710/" },
       { text: "." }
     ]
   }
