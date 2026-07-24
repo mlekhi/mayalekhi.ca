@@ -91,7 +91,7 @@ export default function MenuBar({ isVisible }: MenuBarProps) {
             <EnvelopeIcon className="h-3.5 w-3.5" />
           </a>
           <a
-            href="https://x.com/maya_l39"
+            href="https://x.com/mayalekhi"
             target="_blank"
             rel="noopener noreferrer"
             className="text-gray-400 hover:text-white transition-colors"
