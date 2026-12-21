@@ -2,7 +2,7 @@ import Image from 'next/image';
 
 export default function Contact() {
   return (
-    <section className="w-full h-full flex flex-col justify-center">
+    <section id="contact" className="scroll-mt-16 w-full h-full flex flex-col justify-center">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
         <div className="space-y-12 group">
           <div className="space-y-6">

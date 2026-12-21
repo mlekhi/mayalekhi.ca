@@ -1,30 +1,37 @@
 'use client';
 
-import { EnvelopeIcon } from '@heroicons/react/24/outline';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
 
-interface MenuBarProps {
-  isVisible: boolean;
-}
+export default function MenuBar() {
+  const pathname = usePathname();
+  const isWriting = pathname === '/writing' || pathname.startsWith('/writing/');
 
-export default function MenuBar({ isVisible }: MenuBarProps) {
   return (
     <motion.nav 
       initial={{ opacity: 0, y: -20 }}
-      animate={{ opacity: isVisible ? 1 : 0, y: isVisible ? 0 : -20 }}
+      animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
       className="bg-black/80 backdrop-blur-sm border-b border-gray-800 relative z-[100]"
     >
-      <div className="w-full px-8 h-12 flex items-center justify-between">
-        <span className="text-sm tracking-tight text-white whitespace-nowrap">maya lekhi</span>
-        <div className="flex items-center space-x-6">
-          <a
-            href="mailto:maya.lekhi1@gmail.com"
-            className="text-gray-400 hover:text-white transition-colors"
-            title="Email"
+      <div className="grid grid-cols-[1fr_auto_1fr] items-center px-4 sm:px-8 min-h-12 max-[360px]:grid-cols-2 max-[360px]:py-3 max-[360px]:gap-y-3">
+        <Link href="/" aria-label="Maya Lekhi home" className="justify-self-start text-sm tracking-tight text-white whitespace-nowrap">
+          maya lekhi
+        </Link>
+        <div className="flex gap-4 sm:gap-6 text-sm text-gray-400 max-[360px]:row-start-2 max-[360px]:col-span-2 max-[360px]:justify-self-center">
+          <Link
+            href="/writing"
+            aria-current={isWriting ? 'page' : undefined}
+            className="hover:text-white aria-[current=page]:text-white transition-colors"
           >
-            <EnvelopeIcon className="h-3.5 w-3.5" />
-          </a>
+            writing
+          </Link>
+          <Link href="/#contact" className="hover:text-white transition-colors">
+            contact
+          </Link>
+        </div>
+        <div className="flex items-center justify-self-end gap-3 sm:gap-6">
           <a
             href="https://x.com/mayalekhi"
             target="_blank"
