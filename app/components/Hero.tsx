@@ -42,7 +42,7 @@ export default function Hero() {
         className="mt-8 space-y-4"
       >
         <p className="text-lg md:text-xl text-gray-300">
-          product engineer + community builder + investor
+          engineer + community builder + investor
         </p>
       </motion.div>
     </motion.section>
