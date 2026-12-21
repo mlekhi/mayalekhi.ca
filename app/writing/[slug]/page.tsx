@@ -1,0 +1,81 @@
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import sanitizeHtml from 'sanitize-html';
+import { formatDate, getPosts, publication } from '../posts';
+import styles from './article.module.css';
+
+type Props = { params: Promise<{ slug: string }> };
+
+async function findPost({ params }: Props) {
+  const { slug } = await params;
+  const posts = await getPosts();
+  if (!posts) return null;
+  const post = posts.find(post => post.slug === slug);
+  if (!post) notFound();
+  return post;
+}
+
+export async function generateMetadata(props: Props) {
+  const post = await findPost(props);
+  if (!post) return { title: 'writing · maya lekhi' };
+  return {
+    title: `${post.title} · maya lekhi`,
+    description: post.subtitle,
+    alternates: { canonical: post.url },
+  };
+}
+
+function cleanArticle(body: string) {
+  // Substack stores gallery images in metadata on an otherwise empty div.
+  const expanded = body.replace(
+    /<div class="image-gallery-embed" data-attrs="([^"]*)"[^>]*><\/div>/g,
+    (_, attrs: string) => {
+      const images = attrs.match(/https:\/\/substack-post-media\.s3\.amazonaws\.com\/public\/images\/[\w.-]+/g);
+      if (!images) return '';
+      return `<div class="gallery">${images.map(src => `<img src="${src}" alt="">`).join('')}</div>`;
+    },
+  );
+  return sanitizeHtml(expanded, {
+    allowedClasses: { div: ['gallery', 'subscription-widget-wrap-editor'] },
+    allowedTags: [...sanitizeHtml.defaults.allowedTags, 'img', 'iframe'],
+    allowedAttributes: {
+      a: ['href', 'title'],
+      img: ['src', 'alt', 'loading', 'width', 'height'],
+      iframe: ['src', 'loading', 'title'],
+      ol: ['start'],
+    },
+    allowedIframeHostnames: ['open.spotify.com'],
+    allowIframeRelativeUrls: false,
+    allowedSchemes: ['https', 'http', 'mailto'],
+    allowProtocolRelative: false,
+    transformTags: {
+      img: sanitizeHtml.simpleTransform('img', { loading: 'lazy' }),
+      iframe: sanitizeHtml.simpleTransform('iframe', { loading: 'lazy', title: 'Spotify player' }),
+    },
+    exclusiveFilter: frame =>
+      frame.attribs.class === 'subscription-widget-wrap-editor' ||
+      (frame.tag === 'iframe' && !frame.attribs.src),
+  });
+}
+
+export default async function Article(props: Props) {
+  const post = await findPost(props);
+  return (
+    <main className="mx-auto max-w-3xl px-6 py-10 sm:px-12 sm:py-16">
+      <Link href="/writing" className="text-sm text-gray-400 hover:text-white">← all writing</Link>
+      {post ? (
+        <article className="mt-16">
+          <time dateTime={post.date} className="text-xs font-mono uppercase text-gray-400">
+            {formatDate(post.date)}
+          </time>
+          <h1 className="mt-4 text-4xl sm:text-6xl tracking-tight text-balance">{post.title}</h1>
+          <p className="mt-4 text-xl text-gray-400">{post.subtitle}</p>
+          <div className={styles.body} dangerouslySetInnerHTML={{ __html: cleanArticle(post.body) }} />
+          <a className="text-gray-400 hover:text-white" href={post.url}>read on substack ↗</a>
+        </article>
+      ) : (
+        <p className="mt-12">couldn’t load this post. <a className="underline" href={publication}>visit substack ↗</a></p>
+      )}
+    </main>
+  );
+}

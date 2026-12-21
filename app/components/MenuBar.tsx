@@ -80,9 +80,12 @@ export default function MenuBar({ isVisible }: MenuBarProps) {
       transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
       className="bg-black/80 backdrop-blur-sm border-b border-gray-800 relative z-[100]"
     >
-      <div className="w-full px-8 h-12 flex items-center justify-between">
+      <div className="w-full px-4 sm:px-8 h-12 flex items-center justify-between">
           <ScrambleText original="maya lekhi" target="konami code" />
-        <div className="flex items-center space-x-6">
+        <div className="flex items-center space-x-3 sm:space-x-6">
+          <Link href="/writing" className="text-sm text-gray-300 hover:text-white transition-colors">
+            writing
+          </Link>
           <a
             href="mailto:maya.lekhi1@gmail.com"
             className="text-gray-400 hover:text-white transition-colors"
