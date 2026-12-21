@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { ArrowLeftIcon } from '@heroicons/react/24/outline';
+import { BackToWriting } from '../WritingLinks';
 import { notFound } from 'next/navigation';
 import sanitizeHtml from 'sanitize-html';
 import { formatDate, getPosts, publication } from '../posts';
@@ -77,13 +76,7 @@ export default async function Article(props: Props) {
   const post = await findPost(props);
   return (
     <main className="relative mx-auto max-w-3xl px-6 py-10 sm:px-12 sm:py-16">
-      <Link
-        href="/writing"
-        aria-label="Back to writing"
-        className="absolute left-3 -mt-3 grid size-11 place-items-center text-gray-400 hover:text-white sm:left-0 md:-left-2"
-      >
-        <ArrowLeftIcon className="size-5" />
-      </Link>
+      <BackToWriting slug={(await props.params).slug} />
       {post ? (
         <article>
           <time dateTime={post.date} className="block pl-8 text-xs leading-5 font-mono uppercase text-gray-400 sm:pl-0">
