@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { EnvelopeIcon, PencilSquareIcon } from '@heroicons/react/24/outline';
+import { EnvelopeIcon } from '@heroicons/react/24/outline';
 import { motion } from 'framer-motion';
 
 export default function MenuBar() {
@@ -17,13 +17,8 @@ export default function MenuBar() {
           maya lekhi
         </Link>
         <div className="flex items-center space-x-3 sm:space-x-6">
-          <Link
-            href="/writing"
-            className="text-gray-400 hover:text-white transition-colors"
-            aria-label="Writing"
-            title="Writing"
-          >
-            <PencilSquareIcon className="h-3.5 w-3.5" />
+          <Link href="/writing" className="text-sm text-gray-300 hover:text-white transition-colors">
+            writing
           </Link>
           <a
             href="mailto:maya.lekhi1@gmail.com"
