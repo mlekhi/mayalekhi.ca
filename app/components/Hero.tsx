@@ -2,12 +2,7 @@
 
 import { motion } from 'framer-motion';
 
-interface HeroProps {
-  name?: string;
-  description?: string;
-}
-
-export default function Hero({ name = "maya lekhi", description = "product engineer + community builder + investor" }: HeroProps) {
+export default function Hero() {
   return (
     <motion.section 
       initial={{ opacity: 0 }}
@@ -26,7 +21,6 @@ export default function Hero({ name = "maya lekhi", description = "product engin
 
       <div className="overflow-hidden leading-[1.2] py-1">
         <motion.h1
-          key={name}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ 
@@ -36,30 +30,19 @@ export default function Hero({ name = "maya lekhi", description = "product engin
           }}
           className="text-6xl md:text-7xl lg:text-8xl font-normal tracking-tight text-white"
         >
-          {name.includes('▲') ? (
-            <>
-              <span className="inline-block whitespace-nowrap">maya</span>{' '}
-              <span className="inline-block whitespace-nowrap">lekhi</span>{' '}
-              <span className="inline-block whitespace-nowrap">▲</span>
-            </>
-          ) : (
-            <>
-              <span className="inline-block whitespace-nowrap">maya</span>{' '}
-              <span className="inline-block whitespace-nowrap">lekhi</span>
-            </>
-          )}
+          <span className="inline-block whitespace-nowrap">maya</span>{' '}
+          <span className="inline-block whitespace-nowrap">lekhi</span>
         </motion.h1>
       </div>
 
       <motion.div 
-        key={description}
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.8 }}
         className="mt-8 space-y-4"
       >
         <p className="text-lg md:text-xl text-gray-300">
-          {description}
+          product engineer + community builder + investor
         </p>
       </motion.div>
     </motion.section>
