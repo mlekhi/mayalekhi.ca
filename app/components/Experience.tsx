@@ -9,7 +9,7 @@ interface ExperienceItem {
 
 const experiences: ExperienceItem[] = [
   {
-    title: "Software Engineer Intern",
+    title: "Software Engineer",
     company: "Vercel",
     companyUrl: "https://vercel.com/",
     period: "2026"
