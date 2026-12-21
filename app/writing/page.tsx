@@ -1,8 +1,7 @@
 import Link from 'next/link';
 import { connection } from 'next/server';
 import { formatDate, getPosts, publication } from './posts';
-
-const ornaments = ['⁕', '⊹', '✶'];
+import YearHeading from './YearHeading';
 
 export const metadata = {
   title: 'writing · maya lekhi',
@@ -25,15 +24,7 @@ export default async function Writing() {
       <h1 className="mb-12 text-6xl md:text-7xl lg:text-8xl tracking-tight">writing</h1>
       {Array.from(byYear, ([year, entries]) => (
         <section key={year} className="mt-12">
-          <h2 className="group mb-5 flex w-fit items-center gap-2.5 text-4xl font-medium tracking-tight">
-            {year}
-            <span
-              aria-hidden="true"
-              className="text-2xl font-normal leading-none text-white/80 motion-safe:group-hover:animate-[spin_800ms_ease-in-out_1]"
-            >
-              {ornaments[Number(year) % ornaments.length]}
-            </span>
-          </h2>
+          <YearHeading year={year} />
           <ul className="divide-y divide-gray-800 border-y border-gray-800">
             {entries.map(post => (
               <li key={post.slug}>
