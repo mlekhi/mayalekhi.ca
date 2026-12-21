@@ -1,72 +1,8 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { EnvelopeIcon } from '@heroicons/react/24/outline';
 import { motion } from 'framer-motion';
-
-function ScrambleText({ original, target }: { original: string; target: string }) {
-  const [displayText, setDisplayText] = useState(original);
-  const [isHovering, setIsHovering] = useState(false);
-  const intervalRef = useRef<NodeJS.Timeout | null>(null);
-  const scrambleCountRef = useRef(0);
-
-  const chars = 'abcdefghijklmnopqrstuvwxyz';
-
-  const getRandomChar = () => chars[Math.floor(Math.random() * chars.length)];
-
-  const scramble = (text: string) => {
-    return text
-      .split('')
-      .map((char, i) => {
-        if (char === ' ') return ' ';
-        return getRandomChar();
-      })
-      .join('');
-  };
-
-  useEffect(() => {
-    if (isHovering) {
-      scrambleCountRef.current = 0;
-      const maxScrambles = 8;
-      const scrambleInterval = 50;
-
-      intervalRef.current = setInterval(() => {
-        scrambleCountRef.current++;
-        
-        if (scrambleCountRef.current < maxScrambles) {
-          setDisplayText(scramble(target));
-        } else {
-          setDisplayText(target);
-          if (intervalRef.current) {
-            clearInterval(intervalRef.current);
-          }
-        }
-      }, scrambleInterval);
-    } else {
-      setDisplayText(original);
-      if (intervalRef.current) {
-        clearInterval(intervalRef.current);
-      }
-    }
-
-    return () => {
-      if (intervalRef.current) {
-        clearInterval(intervalRef.current);
-      }
-    };
-  }, [isHovering, original, target]);
-
-  return (
-    <div
-      className="text-sm tracking-tight text-white relative whitespace-nowrap"
-      onMouseEnter={() => setIsHovering(true)}
-      onMouseLeave={() => setIsHovering(false)}
-    >
-      {displayText}
-    </div>
-  );
-}
 
 export default function MenuBar() {
   return (
@@ -77,8 +13,8 @@ export default function MenuBar() {
       className="bg-black/80 backdrop-blur-sm border-b border-gray-800 relative z-[100]"
     >
       <div className="w-full px-4 sm:px-8 h-12 flex items-center justify-between">
-        <Link href="/" aria-label="Maya Lekhi home">
-          <ScrambleText original="maya lekhi" target="konami code" />
+        <Link href="/" aria-label="Maya Lekhi home" className="text-sm tracking-tight text-white whitespace-nowrap">
+          maya lekhi
         </Link>
         <div className="flex items-center space-x-3 sm:space-x-6">
           <Link href="/writing" className="text-sm text-gray-300 hover:text-white transition-colors">
