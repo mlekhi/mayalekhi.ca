@@ -98,6 +98,7 @@ const acidGrotesk = localFont({
       style: 'italic',
     },
   ],
+  preload: false,
   variable: '--font-acid-grotesk',
   display: 'swap',
 });
@@ -150,6 +151,7 @@ const geistMono = localFont({
       style: 'normal',
     },
   ],
+  preload: false,
   variable: '--font-geist-mono',
   display: 'swap',
 });
