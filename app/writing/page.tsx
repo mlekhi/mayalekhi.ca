@@ -13,11 +13,7 @@ export default async function Writing() {
 
   return (
     <main className="mx-auto max-w-4xl px-6 py-10 sm:px-12 sm:py-16">
-      <nav className="flex justify-between text-sm text-gray-400">
-        <Link href="/" className="hover:text-white">← maya lekhi</Link>
-        <a href={publication} className="hover:text-white">substack ↗</a>
-      </nav>
-      <h1 className="mt-16 mb-12 text-6xl md:text-7xl lg:text-8xl tracking-tight">writing</h1>
+      <h1 className="mb-12 text-6xl md:text-7xl lg:text-8xl tracking-tight">writing</h1>
       <ul className="divide-y divide-gray-800 border-y border-gray-800">
         {posts?.map(post => (
           <li key={post.slug}>

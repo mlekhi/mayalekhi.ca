@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import MenuBar from "./components/MenuBar";
+import Footer from "./components/Footer";
 import { Analytics } from "@vercel/analytics/next";
 
 const acidGrotesk = localFont({
@@ -182,8 +184,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${acidGrotesk.variable} ${geistMono.variable} dark`}>
-      <body className={`${acidGrotesk.className} bg-black text-white`}>{children}</body>
-      <Analytics />
+      <body className={`${acidGrotesk.className} bg-black text-white flex min-h-screen flex-col`}>
+        <MenuBar />
+        <div className="flex-1">{children}</div>
+        <div className="mt-24 w-full max-w-[1920px] mx-auto px-8 sm:px-12 md:px-16 lg:px-20">
+          <Footer />
+        </div>
+        <Analytics />
+      </body>
     </html>
   );
 }

@@ -2,15 +2,13 @@
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import MenuBar from "./components/MenuBar";
 import Hero from "./components/Hero";
 import Experience from "./components/Experience";
 import DesignGallery from "./components/DesignGallery";
 import FunThings from "./components/FunThings";
 import Contact from "./components/Contact";
-import Footer from "./components/Footer";
 import { useKonamiCode } from "./components/EasterEgg";
-import { fadeIn, slideUp, staggerContainer } from './animations';
+import { slideUp, staggerContainer } from './animations';
 
 export default function Home() {
   const [easterEggActive, setEasterEggActive] = useState(false);
@@ -23,7 +21,7 @@ export default function Home() {
     <motion.div 
       initial="hidden"
       animate="show"
-      className="min-h-screen bg-black text-white relative"
+      className="bg-black text-white relative"
     >
       {/* Fixed progressive blur overlay at top */}
       <div className="fixed top-0 left-0 right-0 h-14 pointer-events-none z-10">
@@ -48,10 +46,6 @@ export default function Home() {
         <div style={{ position: 'absolute', inset: 0, zIndex: 7, backdropFilter: 'blur(5px)', WebkitBackdropFilter: 'blur(5px)', maskImage: 'linear-gradient(to bottom, rgba(0, 0, 0, 0) 75%, rgba(0, 0, 0, 1) 87.5%, rgba(0, 0, 0, 1) 100%)', WebkitMaskImage: 'linear-gradient(to bottom, rgba(0, 0, 0, 0) 75%, rgba(0, 0, 0, 1) 87.5%, rgba(0, 0, 0, 1) 100%)', pointerEvents: 'none' }} />
         <div style={{ position: 'absolute', inset: 0, zIndex: 8, backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)', maskImage: 'linear-gradient(to bottom, rgba(0, 0, 0, 0) 87.5%, rgba(0, 0, 0, 1) 100%)', WebkitMaskImage: 'linear-gradient(to bottom, rgba(0, 0, 0, 0) 87.5%, rgba(0, 0, 0, 1) 100%)', pointerEvents: 'none' }} />
       </div>
-      
-      <motion.div variants={fadeIn}>
-        <MenuBar isVisible={true} />
-      </motion.div>
       
       <div className="max-w-[1920px] mx-auto px-8 sm:px-12 md:px-16 lg:px-20">
         <motion.main 
@@ -92,13 +86,6 @@ export default function Home() {
               <Contact />
             </motion.div>
           </div>
-
-          <motion.footer 
-            variants={slideUp}
-            className="mt-24 flex items-center"
-          >
-            <Footer />
-          </motion.footer>
         </motion.main>
       </div>
     </motion.div>
