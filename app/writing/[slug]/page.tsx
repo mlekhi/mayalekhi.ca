@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeftIcon } from '@heroicons/react/24/outline';
 import { notFound } from 'next/navigation';
+import { decodeHTMLStrict } from 'entities';
 import sanitizeHtml from 'sanitize-html';
 import { formatDate, getPosts, publication } from '../posts';
 import styles from './article.module.css';
@@ -45,9 +46,21 @@ function cleanArticle(body: string) {
   const expanded = body.replace(
     /<div class="image-gallery-embed" data-attrs="([^"]*)"[^>]*><\/div>/g,
     (_, attrs: string) => {
-      const images = attrs.match(/https:\/\/substack-post-media\.s3\.amazonaws\.com\/public\/images\/[\w.-]+/g);
-      if (!images) return '';
-      return `<div class="gallery">${images.map(src => `<img src="${src}" alt="">`).join('')}</div>`;
+      // staticGalleryImage is a composite of the photos, not another slide.
+      let images;
+      try {
+        images = JSON.parse(decodeHTMLStrict(attrs))?.gallery?.images;
+      } catch {
+        return '';
+      }
+      if (!Array.isArray(images)) return '';
+
+      const photos = images.map(image => image?.src).filter(src =>
+        typeof src === 'string' &&
+        /^https:\/\/substack-post-media\.s3\.amazonaws\.com\/public\/images\/[\w.-]+$/.test(src)
+      );
+      if (!photos.length) return '';
+      return `<div class="gallery">${photos.map(src => `<img src="${src}" alt="">`).join('')}</div>`;
     },
   );
   return sanitizeHtml(expanded, {
