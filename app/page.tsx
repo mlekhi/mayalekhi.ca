@@ -64,7 +64,7 @@ export default function Home() {
               <motion.div variants={slideUp} viewport={{ once: true }}>
                 <Hero 
                   name={easterEggActive ? "maya lekhi ▲" : "maya lekhi"}
-                  description={easterEggActive ? "incoming swe @ vercel" : "product engineer + community builder + investor"}
+                  description={easterEggActive ? "incoming swe @ vercel" : "engineer + community builder + investor"}
                 />
               </motion.div>
               <motion.div 
