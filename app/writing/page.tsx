@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { connection } from 'next/server';
 import { formatDate, getPosts, publication } from './posts';
 
-const ornaments = ['❋', '✧', '✶'];
+const ornaments = ['⁕', '⊹', '✶'];
 
 export const metadata = {
   title: 'writing · maya lekhi',
@@ -29,7 +29,7 @@ export default async function Writing() {
             {year}
             <span
               aria-hidden="true"
-              className="text-2xl font-normal leading-none text-white/80 motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:rotate-12"
+              className="text-2xl font-normal leading-none text-white/80 motion-safe:group-hover:animate-[spin_800ms_ease-in-out_1]"
             >
               {ornaments[Number(year) % ornaments.length]}
             </span>
