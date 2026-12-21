@@ -7,7 +7,7 @@ interface HeroProps {
   description?: string;
 }
 
-export default function Hero({ name = "maya lekhi", description = "product engineer + community builder + investor" }: HeroProps) {
+export default function Hero({ name = "maya lekhi", description = "engineer + community builder + investor" }: HeroProps) {
   return (
     <motion.section 
       initial={{ opacity: 0 }}
