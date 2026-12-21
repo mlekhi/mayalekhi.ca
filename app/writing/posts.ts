@@ -44,8 +44,11 @@ export const getPosts = cache(async () => {
   }
 });
 
-export function formatDate(date: string) {
+export function formatDate(date: string, style: 'full' | 'year' | 'monthDay' = 'full') {
   return new Date(date).toLocaleDateString('en-US', {
-    month: 'short', day: 'numeric', year: 'numeric', timeZone: 'America/Los_Angeles',
+    timeZone: 'America/Los_Angeles',
+    month: style === 'year' ? undefined : 'short',
+    day: style === 'year' ? undefined : 'numeric',
+    year: style === 'monthDay' ? undefined : 'numeric',
   });
 }
