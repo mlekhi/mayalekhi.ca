@@ -27,6 +27,7 @@ const loadFeed = unstable_cache(async () => {
       slug,
       title: item.title.trim(),
       subtitle: item.contentSnippet,
+      cover: item.enclosure?.type?.startsWith('image/') ? item.enclosure.url : undefined,
       url: item.link,
       date: item.isoDate,
       body: item['content:encoded'] || '',

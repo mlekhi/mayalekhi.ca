@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeftIcon } from '@heroicons/react/24/outline';
 import { notFound } from 'next/navigation';
@@ -16,13 +17,26 @@ async function findPost({ params }: Props) {
   return post;
 }
 
-export async function generateMetadata(props: Props) {
+export async function generateMetadata(props: Props): Promise<Metadata> {
   const post = await findPost(props);
   if (!post) return { title: 'writing · maya lekhi' };
+  const preview = {
+    title: post.title,
+    description: post.subtitle,
+    images: [post.cover || 'https://www.mayalekhi.ca/gradients/pink-yellow.png'],
+  };
+
   return {
     title: `${post.title} · maya lekhi`,
     description: post.subtitle,
     alternates: { canonical: post.url },
+    openGraph: {
+      ...preview,
+      type: 'article',
+      url: `https://www.mayalekhi.ca/writing/${post.slug}`,
+      publishedTime: post.date,
+    },
+    twitter: { ...preview, card: 'summary_large_image' },
   };
 }
 
