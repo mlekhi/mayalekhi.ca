@@ -6,6 +6,8 @@ import { motion } from 'framer-motion';
 
 export default function MenuBar() {
   const pathname = usePathname();
+  // Native anchors scroll again even when the URL already ends in #contact.
+  const ContactLink = pathname === '/' ? 'a' : Link;
   const isWriting = pathname === '/writing' || pathname.startsWith('/writing/');
 
   return (
@@ -27,9 +29,9 @@ export default function MenuBar() {
           >
             writing
           </Link>
-          <Link href="/#contact" className="hover:text-white transition-colors">
+          <ContactLink href="/#contact" className="hover:text-white transition-colors">
             contact
-          </Link>
+          </ContactLink>
         </div>
         <div className="flex items-center justify-self-end gap-3 sm:gap-6">
           <a
