@@ -25,6 +25,11 @@
 .body hr { margin-block: 2em; border-color: #333; }
 .body figure { margin-block: 2em; }
 .body img { margin-inline: auto; }
+.body img:is([src$=".svg" i], [src*=".svg?" i], [src*=".svg#" i]) {
+  background-color: #fafafa;
+  padding: clamp(0.75rem, 2vw, 1rem);
+  border-radius: 0.5rem;
+}
 .body figcaption { margin-top: 0.5em; text-align: center; font-size: 0.875rem; color: #aaa; }
 .body iframe { width: 100%; height: 152px; margin-block: 1em; }
 .body :global(.gallery) {
