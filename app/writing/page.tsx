@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { PostLink } from './WritingLinks';
 import { connection } from 'next/server';
 import { formatDate, getPosts, publication } from './posts';
 import YearHeading from './YearHeading';
@@ -28,8 +28,7 @@ export default async function Writing() {
           <ul className="divide-y divide-gray-800 border-y border-gray-800">
             {entries.map(post => (
               <li key={post.slug}>
-                <Link href={`/writing/${post.slug}`} prefetch={false}
-                  className="group grid gap-2 py-7 sm:grid-cols-[6rem_1fr_auto]">
+                <PostLink slug={post.slug}>
                   <time dateTime={post.date} className="font-mono text-sm uppercase text-gray-400 sm:mt-0.5">
                     {formatDate(post.date, 'monthDay')}
                   </time>
@@ -38,7 +37,7 @@ export default async function Writing() {
                     <p className="mt-1 text-gray-400">{post.subtitle}</p>
                   </div>
                   <span aria-hidden className="hidden sm:block text-xl text-gray-500 group-hover:text-white">→</span>
-                </Link>
+                </PostLink>
               </li>
             ))}
           </ul>
